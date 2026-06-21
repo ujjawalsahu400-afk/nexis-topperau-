@@ -1,98 +1,75 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React from "react";
+import { View, Text, SafeAreaView, ScrollView } from "react-native";
+import { Button } from "@/components/ui/Button";
+import { COLORS } from "@/constants/theme";
+import { GraduationCap, Zap, Trophy, Users } from "lucide-react-native";
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+export default function Home() {
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <SafeAreaView className="flex-1 bg-white">
+      <ScrollView contentContainerClassName="p-6">
+        <View className="items-center mb-8">
+          <View className="bg-primary-light p-4 rounded-full mb-4">
+            <GraduationCap size={40} color={COLORS.primary.DEFAULT} />
+          </View>
+          <Text className="text-3xl font-bold text-gray-900 text-center">
+            Welcome to TopperAI
+          </Text>
+          <Text className="text-gray-500 text-center mt-2 text-lg">
+            Your personalized AI study companion
+          </Text>
+        </View>
+
+        <View className="flex-row flex-wrap justify-between gap-y-4 mb-8">
+          <FeatureCard
+            icon={<Zap size={24} color={COLORS.primary.DEFAULT} />}
+            title="AI Notes"
+            description="Generate instant summaries from any topic."
+          />
+          <FeatureCard
+            icon={<Trophy size={24} color={COLORS.primary.DEFAULT} />}
+            title="AI Quizzes"
+            description="Test your knowledge with custom quizzes."
+          />
+          <FeatureCard
+            icon={<Users size={24} color={COLORS.primary.DEFAULT} />}
+            title="Battles"
+            description="Challenge your friends in real-time."
+          />
+        </View>
+
+        <View className="gap-y-4">
+          <Button
+            label="Get Started"
+            onPress={() => console.log("Get Started pressed")}
+            size="lg"
+          />
+          <Button
+            label="Explore Features"
+            onPress={() => console.log("Explore Features pressed")}
+            variant="outline"
+            size="lg"
+          />
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
-export default function HomeScreen() {
+function FeatureCard({
+  icon,
+  title,
+  description,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+}) {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+    <View className="w-[48%] bg-gray-50 p-4 rounded-2xl border border-gray-100">
+      <View className="mb-2">{icon}</View>
+      <Text className="font-bold text-gray-900 mb-1">{title}</Text>
+      <Text className="text-gray-500 text-xs leading-4">{description}</Text>
+    </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
-  },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
-});
